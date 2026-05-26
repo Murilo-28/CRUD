@@ -34,9 +34,11 @@ namespace UI
             {
                 string nome = txtNome.Text;
                 string email = txtEmail.Text;
+                string senha = txtSenha.Text;
 
                 if (string.IsNullOrWhiteSpace(nome) ||
-                    string.IsNullOrWhiteSpace(email))
+                    string.IsNullOrWhiteSpace(email) ||
+                    string.IsNullOrWhiteSpace(senha))
                 {
                     MessageBox.Show("Preencha todos os campos!");
                     return;
@@ -44,11 +46,13 @@ namespace UI
 
                 UsuarioModel usuarioModel = new UsuarioModel();
 
-                bool sucesso = await usuarioModel.CriarUsuario(nome, email);
+                bool sucesso = await usuarioModel.CriarUsuario(nome, email, senha);
 
                 if (sucesso)
                 {
                     MessageBox.Show("Usuário cadastrado com sucesso!");
+
+                    this.DialogResult = true;
                     this.Close();
                 }
                 else

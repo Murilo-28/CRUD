@@ -5,6 +5,8 @@ namespace UI
 {
     public partial class Cadastro : Window
     {
+        public System.Windows.Controls.TextBox boxHorario { get; set; }
+
         public Cadastro()
         {
             InitializeComponent();
@@ -13,28 +15,44 @@ namespace UI
         private async void btnCadastro(object sender, RoutedEventArgs e)
         {
             IsEnabled = false;
-            UsuarioModel uModel = new UsuarioModel();
 
-            if (boxPass.Password == boxReptPass.Password && boxEmail.Text != string.Empty && boxNome.Text != string.Empty && boxPass.Password != string.Empty)
+            try
             {
-                bool emailValido = await uModel.CriarUsuario(boxNome.Text, boxEmail.Text);
+                UsuarioModel uModel = new UsuarioModel();
+
+                if (boxPass.Password != boxReptPass.Password ||
+                    string.IsNullOrWhiteSpace(boxEmail.Text) ||
+                    string.IsNullOrWhiteSpace(boxNome.Text) ||
+                    string.IsNullOrWhiteSpace(boxPass.Password))
+                {
+                    MessageBox.Show("Campos inválidos",
+                        "Erro", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                bool emailValido = await uModel.CriarUsuario(
+                    boxNome.Text,
+                    boxEmail.Text,
+                    boxPass.Password
+                );
 
                 if (emailValido)
                 {
-                    MessageBox.Show("Cadastrado com sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("Cadastrado com sucesso!",
+                        "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    this.Close();
                 }
                 else
                 {
-                    MessageBox.Show("Email já cadastrado!", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Email já cadastrado!",
+                        "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
-            else
+            finally
             {
-                MessageBox.Show("As senhas são diferentes ou existem campos vazios", "Erro", MessageBoxButton.OK, MessageBoxImage.Warning);
+                IsEnabled = true;
             }
-
-            IsEnabled = true;
-
         }
     }
 }

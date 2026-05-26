@@ -1,5 +1,6 @@
 ﻿using Dominio;
 using Repositorio;
+using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows;
 using UI.Model;
@@ -8,11 +9,15 @@ namespace UI
 {
     public partial class Principal : Window
     {
+        public ObservableCollection<Usuario> Usuarios { get; set; }
+
         public Principal(string usuarioAtual)
         {
             InitializeComponent();
 
             BoxUsuarioAtual.Text = usuarioAtual;
+            Usuarios = new ObservableCollection<Usuario>();
+            this.DataContext = this;
         }
 
         private void BtnCadastroProduto(object sender, RoutedEventArgs e)
@@ -61,11 +66,16 @@ namespace UI
             await CarregarUsuarios();
         }
 
-        private void BtnNovoUsuarioDialog(object sender, RoutedEventArgs e)
+        private async void BtnNovoUsuarioDialog(object sender, RoutedEventArgs e)
         {
-            NovoUsuario novoUsuario = new NovoUsuario();
+            NovoUsuario tela = new NovoUsuario();
+            bool? resultado = tela.ShowDialog();
 
-            novoUsuario.ShowDialog();
+            if (resultado == true)
+            {
+                UsuarioModel model = new UsuarioModel();
+                gridUsuarios.ItemsSource = await model.ListarUsuarios();
+            }
         }
 
         private void BtnConsultarVenda(object sender, RoutedEventArgs e)
@@ -77,6 +87,17 @@ namespace UI
         {
            
             MessageBox.Show("Abrir diálogo de Nova Venda");
+        }
+
+        private void gridUsuario_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+
+        }
+
+        private async void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            UsuarioModel uModel = new UsuarioModel();
+            gridUsuarios.ItemsSource = await uModel.ListarUsuarios();
         }
     }
 }

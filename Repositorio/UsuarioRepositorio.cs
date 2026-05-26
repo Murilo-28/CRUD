@@ -1,5 +1,7 @@
 ﻿using Dominio;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -31,7 +33,32 @@ namespace Repositorio
 
         public async Task<Usuario[]> GetAllAsync()
         {
-            return await _context.Usuarios.ToArrayAsync();
+            List<Usuario> lista = new List<Usuario>();
+
+            using (SqlConnection conn = new SqlConnection(@"Server=TQR220391\SQLEXPRESS;Database=BancoWpf;User Id=tds;Password=tds123;"))
+            {
+                await conn.OpenAsync();
+
+                string sql = "SELECT Id, Nome, Email, Senha FROM Usuario";
+
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                using (SqlDataReader reader = await cmd.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        Usuario u = new Usuario();
+
+                        u.Id = reader.GetInt32(0);
+                        u.Nome = reader.IsDBNull(1) ? "" : reader.GetString(1);
+                        u.Email = reader.IsDBNull(2) ? "" : reader.GetString(2);
+                        u.Senha = reader.IsDBNull(3) ? "" : reader.GetString(3);
+
+                        lista.Add(u);
+                    }
+                }
+            }
+
+            return lista.ToArray();
         }
 
         public async Task<Usuario> GetByIdAsync(int usuarioId)
@@ -41,16 +68,15 @@ namespace Repositorio
 
         public async Task<bool> AddIfEmailNotExist(Usuario usuario)
         {
-            Usuario emailexist = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == usuario.Email);
-            if (emailexist == null)
-            {
-                await _context.Usuarios.AddAsync(usuario);
-                return await SaveChangesAsync();
-            }
-            else
-            {
+            var emailexist = await _context.Usuarios
+                .FirstOrDefaultAsync(u => u.Email == usuario.Email);
+
+            if (emailexist != null)
                 return false;
-            }
+
+            _context.Usuarios.Add(usuario);
+
+            return await _context.SaveChangesAsync() > 0;
         }
 
         public async Task<Usuario> GetByEmailSenhaAsync(Usuario usuario)

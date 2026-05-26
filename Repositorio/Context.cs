@@ -17,10 +17,10 @@ namespace Repositorio
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Usuario>().ToTable("Usuario");
 
             modelBuilder.Entity<VendaProduto>(vendaProduto =>
             {
-
                 vendaProduto.HasKey(vp => new { vp.VendaId, vp.ProdutoId });
 
                 vendaProduto.HasOne(vp => vp.Produto)
@@ -34,6 +34,7 @@ namespace Repositorio
                             .IsRequired();
             });
 
+            base.OnModelCreating(modelBuilder);
         }
     }
 }

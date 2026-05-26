@@ -17,9 +17,17 @@ namespace UI.Model
             return new List<Usuario>(usuarios);
         }
 
-        public async Task<bool> CriarUsuario(string nome, string email)
+        public async Task<bool> CriarUsuario(string nome, string email, string senha)
         {
-            Usuario novoUsuario = new Usuario(nome, email);
+            string senhaCriptografada = Codificar(senha);
+
+            Usuario novoUsuario = new Usuario
+            {
+                Nome = nome,
+                Email = email,
+                Senha = senhaCriptografada,
+            };
+
             return await _usuarioRepositorio.AddIfEmailNotExist(novoUsuario);
         }
 

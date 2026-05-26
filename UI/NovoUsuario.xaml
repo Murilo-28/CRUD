@@ -9,12 +9,13 @@
       Title="NovoUsuario">
 
     <Grid>
-        <Label Content="Email"  HorizontalAlignment="Left" Margin="25,46,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.47,1.092"/>
-        <TextBox x:Name="txtEmail" MaxLength="30" HorizontalAlignment="Left"  Margin="20,82,0,0" TextWrapping="NoWrap" VerticalAlignment="Top" Width="632"/>
-        <Label Content="Nome" HorizontalAlignment="Left" Margin="20,132,0,0" VerticalAlignment="Top"/>
-        <TextBox x:Name="txtNome" MaxLength="30" HorizontalAlignment="Left" Margin="20,166,0,0" TextWrapping="NoWrap" VerticalAlignment="Top" Width="632" TextChanged="boxCodBarras_TextChanged"/>
+        <Label Content="Email"  HorizontalAlignment="Left" Margin="25,18,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.47,1.092"/>
+        <TextBox x:Name="txtEmail" MaxLength="30" HorizontalAlignment="Left"  Margin="20,50,0,0" TextWrapping="NoWrap" VerticalAlignment="Top" Width="632"/>
+        <Label Content="Nome" HorizontalAlignment="Left" Margin="20,95,0,0" VerticalAlignment="Top"/>
+        <TextBox x:Name="txtNome" MaxLength="30" HorizontalAlignment="Left" Margin="20,128,0,0" TextWrapping="NoWrap" VerticalAlignment="Top" Width="632" TextChanged="boxCodBarras_TextChanged"/>
         <Button Content="Cancelar" IsCancel="True" HorizontalAlignment="Left" Margin="258,269,0,0" VerticalAlignment="Top" Width="170" Click="Button_Click"/>
         <Button Content="Confirmar" HorizontalAlignment="Left" Margin="474,270,0,0" VerticalAlignment="Top" Width="170" Click="btnConfirmarUsuario"/>
-
+        <Label Content="Senha" HorizontalAlignment="Left" Margin="21,172,0,0" VerticalAlignment="Top"/>
+        <TextBox x:Name="txtSenha" MaxLength="30" HorizontalAlignment="Left" Margin="20,207,0,0" TextWrapping="NoWrap" VerticalAlignment="Top" Width="632" TextChanged="boxCodBarras_TextChanged"/>
     </Grid>
 </Window>
